@@ -5,7 +5,7 @@ The **Infrastructure pivoting** Skill Pack for Vineyard: a text investigation pl
 | Field | Value |
 | --- | --- |
 | Identifier | `run.vineyard.skillpacks.infra_pivot` |
-| Version | `2.5.2` |
+| Version | `2.6.0` |
 | Applies to | `infrastructure.ip_address`, `infrastructure.domain`, `infrastructure.certificate`, `infrastructure.autonomous_system` |
 | Requires | — |
 
@@ -32,6 +32,7 @@ The `overview` is the top-level Markdown card. Load one section for the hop you 
 | `background-values` | A shared value looks specific | Background or candidate, with the reason |
 | `prioritize` | Many indicators or a limited query budget | A ranked seed list and a search plan |
 | `settle` | A candidate has a gap | A promoted edge, a killed branch, or a named hop |
+| `source-check` | A port, record, or certificate is missing from one source and you need to know whether it is absent or only unindexed | A verdict with the coverage gap named, and the check that would settle it |
 | `dns-pivot` | Domain/IP records | IP, nameserver, mail/alias nodes, candidate domains |
 | `cert-pivot` | Certificate/host/CT result | Shared-certificate edges, siblings, default classification |
 | `asn-pivot` | IP ASN or neighbourhood | AS node, announced-by edge, bounded search space |
@@ -44,6 +45,8 @@ The `overview` is the top-level Markdown card. Load one section for the hop you 
 It does not come from a fixed list of what counts as background. A shared attribute links two things only to the extent that it is rare.
 
 `discipline` asks for an estimate: **if these two were unrelated, how likely is it that they would share this?** In other words, how many unrelated parties have the same attribute. The agent says what the judgement rests on, and measures when it can: how many domains that nameserver serves, how many prefixes that AS announces, how many hosts presented that certificate.
+
+Sources follow the same rule. A value missing from one index is unobserved; record it as such. `source-check` confirms the absence with a second independent source and a direct observation, and records a disagreement as a coverage gap.
 
 Narrowing is multiplication, not counting, but only across attributes that could have come from different acts. One hosting panel sets the nameservers, the mail records, and the certificate in one click, so "two of three fingerprints match" is usually one fact seen twice. An edge still needs a tool result that names both endpoints together.
 
